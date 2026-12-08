@@ -14,6 +14,7 @@
     <title>Janela Segura</title>
 </head>
 <body>
+    <div class="progresso-scroll" id="progresso-scroll" aria-hidden="true"></div>
     <header class="site-header" id="meuHeader">
       <div class="divheader">
         <a href="#inicio" class="logo-link"><img class="logo-header" src="img/logo-preta.png" alt="Janela Segura"></a>
@@ -39,24 +40,25 @@
 
     <main>
     <section id="inicio" class="inicio">
+        <div class="chuva" id="chuva" aria-hidden="true"></div>
         <div class="section1">
-            <h1>Janela Segura</h1>
-            <h2>A Solução Inteligente para Sua Janela</h2>
-            <p class="sub-subtitulo">Já pensou em poder sair de casa sem se preocupar com o clima?</p>
-            <div class="hero-botoes">
+            <h1 class="entra entra-1">Janela Segura</h1>
+            <h2 class="entra entra-2">A Solução Inteligente para Sua Janela</h2>
+            <p class="sub-subtitulo entra entra-3">Já pensou em poder sair de casa sem se preocupar com o clima?</p>
+            <div class="hero-botoes entra entra-4">
               <a class="btn btn-primario" href="https://drive.google.com/file/d/15ZOh4BZ86uegvw4qYWpWZJQ99IV55kgG/view?usp=drive_link">Comece agora</a>
               <a class="btn btn-secundario" href="saiba-mais.html">Saiba mais</a>
             </div>
         </div>
-        <div class="hero-imagem">
+        <div class="hero-imagem entra entra-5">
           <img class="imginicio" src="img/TelaInicial.png" alt="Telas do aplicativo Janela Segura">
         </div>
     </section>
 
     <section id="depoimentos" class="depoimentos">
-        <div class="container" data-aos="fade-up">
+        <div class="container">
           <div class="cards-depoimentos">
-            <div class="card">
+            <div class="card" data-aos="fade-up" data-aos-delay="0">
               <div class="icone-citacao">❝</div>
               <p class="comentario">
                 O aplicativo é muito fácil de usar e me ajudou bastante no dia a dia. Recomendo para todos!
@@ -66,7 +68,7 @@
               <p class="cargo">Fundador da Empresa Exemplo</p>
             </div>
 
-            <div class="card">
+            <div class="card" data-aos="fade-up" data-aos-delay="120">
               <div class="icone-citacao">❝</div>
               <p class="comentario">
                 Interface intuitiva, suporte excelente e funcionalidades incríveis. Simplesmente amei!
@@ -76,7 +78,7 @@
               <p class="cargo">CEO da Tech Soluções</p>
             </div>
 
-            <div class="card">
+            <div class="card" data-aos="fade-up" data-aos-delay="240">
               <div class="icone-citacao">❝</div>
               <p class="comentario">
                 Muito útil para organizar minha rotina. Só poderia ter mais temas de cores.
@@ -100,25 +102,25 @@
         </div>
 
         <div class="beneficios-lista">
-          <div class="beneficio">
+          <div class="beneficio" data-aos="zoom-in" data-aos-delay="0">
             <div class="beneficio-icone"><img src="img/srgurança.svg" alt=""></div>
             <h3>Segurança</h3>
             <p>Protege sua casa contra infiltrações de água e possíveis danos causados pela chuva.</p>
           </div>
 
-          <div class="beneficio">
+          <div class="beneficio" data-aos="zoom-in" data-aos-delay="100">
             <div class="beneficio-icone"><img src="img/shield-fill-check.svg" alt=""></div>
             <h3>Praticidade</h3>
             <p>A automatização do fechamento das janelas elimina a necessidade de uma ação manual constante.</p>
           </div>
 
-          <div class="beneficio">
+          <div class="beneficio" data-aos="zoom-in" data-aos-delay="200">
             <div class="beneficio-icone"><img src="img/umbrella-fill.svg" alt=""></div>
             <h3>Conforto</h3>
             <p>O sistema elimina a necessidade de se preocupar em fechar as janelas durante tempestades.</p>
           </div>
 
-          <div class="beneficio">
+          <div class="beneficio" data-aos="zoom-in" data-aos-delay="300">
             <div class="beneficio-icone"><img src="img/speedometer.svg" alt=""></div>
             <h3>Agilidade</h3>
             <p>Caracterizado pela agilidade, com tarefas executadas rapidamente e sem desperdício de tempo.</p>
@@ -132,7 +134,7 @@
         <div class="app-info" data-aos="fade-up">
           <h2>Download do nosso aplicativo<br>saia de casa, sem preocupações:</h2>
           <div class="juntar">
-            <div class="loja">
+            <div class="loja" data-aos="fade-up" data-aos-delay="120">
               <p class="loja-nome">App Store</p>
               <p class="loja-estrelas">★★★★★</p>
               <p class="loja-sistema">IOS</p>
@@ -140,7 +142,7 @@
               <a href=""><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store"></a>
             </div>
 
-            <div class="loja">
+            <div class="loja" data-aos="fade-up" data-aos-delay="240">
               <p class="loja-nome">Google Play</p>
               <p class="loja-estrelas">★★★★★</p>
               <p class="loja-sistema">Android</p>
@@ -156,9 +158,9 @@
     </section>
 
     <section id="planos" class="planos">
-      <h2 class="titulo-secao">Nossos planos</h2>
+      <h2 class="titulo-secao" data-aos="fade-up">Nossos planos</h2>
       <div class="pricing-container">
-        <div class="plan">
+        <div class="plan" data-aos="fade-up" data-aos-delay="0">
           <h3>Aplicativo</h3>
           <p>Sempre atento a o tempo</p>
           <div class="price">R$15</div>
@@ -166,7 +168,7 @@
           <button>Comprar</button>
         </div>
 
-        <div class="plan highlight">
+        <div class="plan highlight" data-aos="fade-up" data-aos-delay="120">
           <h3>Aplicativo e dispositivo</h3>
           <p>O combo pra te tranquilizar</p>
           <div class="price">R$150</div>
@@ -174,7 +176,7 @@
           <button>Comprar agora</button>
         </div>
 
-        <div class="plan">
+        <div class="plan" data-aos="fade-up" data-aos-delay="240">
           <h3>Dispositivo <br>Janela Segura</h3>
           <p>Agilidade na sua janela</p>
           <div class="price">R$50</div>

@@ -824,6 +824,162 @@ body.dark .footer-logo img {
   filter: brightness(0) invert(1);
 }
 
+/* ---------- Animações ---------- */
+
+.progresso-scroll {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--azul), #6fb1ec);
+  z-index: 2000;
+  pointer-events: none;
+}
+
+.inicio {
+  position: relative;
+  overflow: hidden;
+}
+
+.inicio > .section1,
+.inicio > .hero-imagem {
+  position: relative;
+  z-index: 1;
+}
+
+.chuva {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%);
+}
+
+.chuva span {
+  position: absolute;
+  top: -100px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(to bottom, transparent, rgba(25, 95, 161, 0.55));
+  animation: cair linear infinite;
+}
+
+body.dark .chuva span {
+  background: linear-gradient(to bottom, transparent, rgba(144, 202, 249, 0.6));
+}
+
+@keyframes cair {
+  to {
+    transform: translateY(calc(100vh + 200px)) translateX(-30px);
+  }
+}
+
+.entra {
+  opacity: 0;
+  animation: entrar 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+.entra-1 { animation-delay: 0.1s; }
+.entra-2 { animation-delay: 0.25s; }
+.entra-3 { animation-delay: 0.4s; }
+.entra-4 { animation-delay: 0.55s; }
+.entra-5 { animation-delay: 0.35s; }
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.section1 h1 {
+  background: linear-gradient(100deg, var(--texto) 40%, var(--azul) 50%, var(--texto) 60%);
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: entrar 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s forwards, brilho 7s ease-in-out 1.5s infinite;
+}
+
+@keyframes brilho {
+  0%, 100% { background-position: 100% 0; }
+  50% { background-position: 0 0; }
+}
+
+.imginicio {
+  animation: flutuar 5s ease-in-out infinite;
+}
+
+.imginicio:hover {
+  animation-play-state: paused;
+}
+
+.app-image {
+  animation: flutuar 6s ease-in-out 1s infinite;
+}
+
+@keyframes flutuar {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -14px; }
+}
+
+.btn,
+.plan button {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::after,
+.plan button::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+
+.btn:hover::after,
+.plan button:hover::after {
+  left: 130%;
+}
+
+.beneficio:hover .beneficio-icone {
+  animation: balancar 0.8s ease;
+}
+
+@keyframes balancar {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-10deg) scale(1.08); }
+  75% { transform: rotate(10deg) scale(1.08); }
+}
+
+.plan.highlight {
+  animation: destaquePulsa 3.5s ease-in-out infinite;
+}
+
+@keyframes destaquePulsa {
+  0%, 100% { box-shadow: 0 20px 40px rgba(25, 95, 161, 0.3), 0 0 0 0 rgba(25, 95, 161, 0); }
+  50% { box-shadow: 0 24px 50px rgba(25, 95, 161, 0.4), 0 0 0 8px rgba(25, 95, 161, 0.12); }
+}
+
+details[open] .respostas {
+  animation: entrar 0.4s ease;
+}
+
 /* ---------- Tablet ---------- */
 
 @media (max-width: 1024px) {
@@ -960,6 +1116,14 @@ body.dark .footer-logo img {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .entra {
+    opacity: 1;
+  }
+
+  .chuva {
+    display: none;
+  }
+
   *,
   *::before,
   *::after {
