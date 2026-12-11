@@ -1,0 +1,17 @@
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Vercel
+.vercel
+
+# Android / Gradle
+aplicativo/.gradle/
+aplicativo/build/
+aplicativo/app/build/
+aplicativo/local.properties
+aplicativo/.idea/
+*.iml
+.cxx/
+.externalNativeBuild/
+captures/

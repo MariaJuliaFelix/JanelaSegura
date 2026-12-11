@@ -1,83 +1,61 @@
-# Janela Segura – Automação de Janelas com Sensor de Chuva
+# Janela Segura
 
-**Janela Segura** é um projeto de automação residencial desenvolvido com foco em conforto e segurança. Seu objetivo principal é abrir e fechar janelas automaticamente com base nas condições climáticas, especialmente a detecção de chuva.
+Janela automática que **fecha sozinha quando começa a chover**. Um sensor de chuva avisa o Arduino, que aciona dois servo motores para fechar a janela. Pelo aplicativo dá para acompanhar o estado da janela e abrir ou fechar de qualquer lugar.
 
-## 🛠️ Tecnologias Utilizadas
+Projeto de TCC do curso técnico em Informática.
 
-- ⚙️ **Arduino UNO**
-- 🌧️ **Sensor de Chuva**
-- 🔄 **2 Servo Motores**
-- 📱 **Aplicativo com MQTT**
-- 💬 **Chatbot com Chatbase**
-- 🌐 **Site desenvolvido com HTML, CSS e JavaScript**
-- 🔌 **Plataforma IoT para comunicação**
+🌐 **Site:** _link em breve_
+🎬 **Vídeo de demonstração:** [midia/demonstracao.mp4](midia/demonstracao.mp4)
+📱 **APK do aplicativo (Android):** [apk/JanelaSegura.apk](apk/JanelaSegura.apk)
 
-## 🎯 Funcionalidades
+## Como funciona
 
-- Abre as janelas automaticamente em clima seco.
-- Fecha as janelas ao detectar chuva via sensor.
-- Permite controle manual pelo aplicativo (modo manual).
-- Integração com protocolo MQTT para envio/recebimento de comandos.
-- Interface simples e intuitiva para o usuário.
+1. O sensor de chuva, ligado ao **Arduino UNO**, detecta água.
+2. O UNO gira os dois servos e fecha a janela.
+3. O **ESP32** conversa com o UNO pela serial e publica o estado da janela via **MQTT**.
+4. O **aplicativo** recebe o estado em tempo real e envia comandos de abrir e fechar pelo mesmo broker MQTT.
 
-## 📱 Aplicativo
+## Estrutura do repositório
 
-- Desenvolvido com foco em simplicidade e rapidez de uso.
-- Botões para abrir e fechar a janela remotamente.
-- Feedback em tempo real da situação da janela.
-- Comunicação via MQTT com o Arduino.
+```
+site/         Landing page (HTML, CSS e JavaScript puro, sem build)
+aplicativo/   App Android em Kotlin (projeto do Android Studio)
+arduino/
+  uno/        Código do Arduino UNO (sensor de chuva e servos)
+  esp32/      Código do ESP32 (Wi-Fi e MQTT)
+apk/          APK pronto para instalar no Android
+midia/        Vídeo de demonstração
+```
 
-## 🌐 Site Oficial
+## Site
 
-O projeto conta também com um **site de divulgação** feito com HTML, CSS e JavaScript, com o objetivo de apresentar o produto ao público de forma clara e visual.  
+Landing page de divulgação do produto, com benefícios, planos, perguntas frequentes e um chatbot feito com Chatbase.
 
-No site, é possível encontrar:
+Para abrir localmente, basta abrir `site/index.html` no navegador, ou servir a pasta:
 
-- Explicações sobre o funcionamento do sistema
-- Comentários de usuários
-- Botões de download para as versões do aplicativo (App Store e Google Play)
-- **Um chatbot integrado** com tecnologia Chatbase, que responde perguntas frequentes dos usuários
-- Área de FAQ para dúvidas comuns
+```bash
+npx serve site
+```
 
-## 🔧 Como Funciona
+O deploy é feito na [Vercel](https://vercel.com). O arquivo `vercel.json` já aponta para a pasta `site/`, então basta importar o repositório, sem configurar nada.
 
-1. O sensor de chuva detecta se está molhado.
-2. Caso esteja chovendo, o sistema envia um sinal ao Arduino.
-3. O Arduino aciona os servos para fechar a janela.
-4. Quando seca, a janela pode ser aberta automaticamente ou manualmente.
-5. O usuário também pode controlar a janela via aplicativo.
+## Aplicativo
 
-## 🚀 Como Rodar o Projeto
+Abra a pasta `aplicativo/` no Android Studio. O app usa MQTT (HiveMQ) para receber o estado da janela e enviar comandos, Firebase para login e histórico, e tem as telas de início, histórico e código.
 
-1. **Monte o circuito no Arduino UNO** com o sensor de chuva e os servo motores.
-2. **Conecte o Arduino ao computador** via USB.
-3. **Configure o MQTT** com os dados do broker (pode ser o Mosquitto ou outro).
-4. **Abra o app** e conecte-se ao broker MQTT.
-5. Pronto! A janela será controlada automaticamente ou pelo seu comando.
-6. **Abra o site no navegador** para ver a apresentação completa e interagir com o chatbot.
+## Arduino
 
-## 📸 Projeto
+- `arduino/uno/uno.ino`: lê o sensor de chuva e controla os dois servos.
+- `arduino/esp32/esp32.ino`: conecta no Wi-Fi e no broker MQTT (`test.mosquitto.org`) e faz a ponte com o UNO. Troque o nome e a senha do Wi-Fi antes de gravar.
 
-🎬 [Clique aqui para assistir ao vídeo de demonstração](JanelaSegura.mp4)
+Bibliotecas: `Servo` (UNO), `WiFi` e `PubSubClient` (ESP32).
 
-## 📚 Aprendizados
+## Tecnologias
 
-Durante esse projeto, foi possível aplicar conhecimentos de:
-- Eletrônica básica (sensores e atuadores)
-- Programação embarcada com Arduino
-- Comunicação MQTT
-- Desenvolvimento web (HTML, CSS, JavaScript)
-- Integração de chatbot com Chatbase
-- Criação de landing page para produto
-- Integração entre hardware e software
+Arduino UNO · ESP32 · sensor de chuva · servo motores · MQTT · Kotlin (Android) · Firebase · HTML, CSS e JavaScript · Chatbase
 
-## 👩‍💻 Autoria
+## Autoria
 
-Maria Julia Siqueira Felix | Vinicius Donato | Yasmin Kashimura | Rebeca Corrêa |
-TCC - Trabalho de conclusão de curso técnico de informatíca
+Maria Julia Siqueira Felix, Vinicius Donato, Yasmin Kashimura e Rebeca Corrêa.
 
-💼 [LinkedIn](https://www.linkedin.com/in/maria-julia-felix-694875332/)  
-📧 mariajuliaf160@gmail.com  
-
----
-
+💼 [LinkedIn da Maria Julia](https://www.linkedin.com/in/maria-julia-felix-694875332/)
