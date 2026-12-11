@@ -4,7 +4,7 @@ Janela automática que **fecha sozinha quando começa a chover**. Um sensor de c
 
 Projeto de TCC do curso técnico em Informática.
 
-🌐 **Site:** _link em breve_
+🌐 **Site:** https://janelasegura.vercel.app
 🎬 **Vídeo de demonstração:** [midia/demonstracao.mp4](midia/demonstracao.mp4)
 📱 **APK do aplicativo (Android):** [apk/JanelaSegura.apk](apk/JanelaSegura.apk)
 
